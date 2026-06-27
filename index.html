@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy Birthday Anshika</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#081229,#220033);font-family:system-ui;color:#fff}
+#gift{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:90px;cursor:pointer;animation:b 1.2s infinite}
+@keyframes b{50%{transform:translate(-50%,-50%) scale(1.08)}}
+#hint{position:absolute;top:65%;width:100%;text-align:center}
+#msg{display:none;position:absolute;top:10%;width:100%;text-align:center;font-size:46px;font-weight:700}
+.ball{position:absolute;font-size:52px;cursor:pointer;user-select:none}
+.conf{position:absolute;font-size:20px}
+</style></head><body>
+<div id=gift>🎁</div><div id=hint>Tap the Gift 🎁</div><div id=msg>🎉 Happy Birthday, Anshika! 🎂<br><span style="font-size:22px">May your life be filled with joy, success and endless smiles. ❤️</span></div>
+<script>
+let pop=0,g=document.getElementById('gift'),m=document.getElementById('msg'),h=document.getElementById('hint');
+g.onclick=()=>{g.remove();h.remove();m.style.display='block';
+for(let i=0;i<12;i++){let b=document.createElement('div');b.className='ball';b.textContent='🎈';b.style.left=5+Math.random()*90+'vw';b.style.top=20+Math.random()*65+'vh';
+b.onclick=()=>{b.textContent='💥';setTimeout(()=>b.remove(),200);pop++;if(pop===12)fire();};document.body.appendChild(b);}
+};
+function fire(){for(let i=0;i<220;i++){let c=document.createElement('div');c.className='conf';c.textContent=['🎊','✨','🎉','💖'][i%4];c.style.left=Math.random()*100+'vw';c.style.top='-5vh';document.body.appendChild(c);let y=-5;let x=Math.random()*2-1;let id=setInterval(()=>{y+=1.5;c.style.top=y+'vh';c.style.left=(parseFloat(c.style.left)+x)+'vw';if(y>105){clearInterval(id);c.remove();}},20);}
+let cake=document.createElement('div');cake.style.cssText='position:absolute;bottom:8%;width:100%;text-align:center;font-size:100px';cake.textContent='🎂';document.body.appendChild(cake);}
+</script></body></html>
